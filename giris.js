@@ -2,7 +2,7 @@
 {
 const E=document.querySelector('#ekran'),K='yd-hesap';
 let kod=null;
-{const m=location.hash.match(/^#kod=([0-9a-f]{24})$/);if(m){kod=m[1];try{sessionStorage.setItem('yd-kod',kod)}catch{}history.replaceState(null,'',location.pathname)}else try{kod=sessionStorage.getItem('yd-kod')}catch{}}
+{const m=location.hash.match(/^#kod=([0-9a-f]{24})$/);if(m){kod=m[1];try{sessionStorage.setItem('yd-kod',kod)}catch{}history.replaceState(null,'',location.pathname+location.search)}else try{kod=sessionStorage.getItem('yd-kod')}catch{}}
 const oku=()=>{try{return JSON.parse(localStorage.getItem(K))}catch{return null}};
 const sakla=v=>{try{v?localStorage.setItem(K,JSON.stringify(v)):localStorage.removeItem(K)}catch{}};
 let O=oku();
@@ -11,7 +11,7 @@ window.SUNUCU=async g=>{
  const y=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(y.hata||'sunucu'),{kod:r.status});return y;
 };
 // oturum düşerse ya da çıkış yapılırsa giriş ekranına dön
-window.GIRISE=neden=>{sakla(null);try{localStorage.removeItem('yd-oturum');if(neden)sessionStorage.setItem('yd-neden',neden);else sessionStorage.removeItem('yd-kod')}catch{}location.replace(location.pathname)};
+window.GIRISE=neden=>{sakla(null);try{localStorage.removeItem('yd-oturum');if(neden)sessionStorage.setItem('yd-neden',neden);else sessionStorage.removeItem('yd-kod')}catch{}location.replace(location.pathname+location.search)};
 window.CIKIS=async()=>{
  await KAYIT.gonder();
  if(KAYIT.bekleyen)return false;
