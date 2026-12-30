@@ -288,7 +288,7 @@ const dagAlt=([k,ad,no,n,not,ders])=>{const a=konuId(k).length;return `<li><div 
 function dagilimEkran(){
  const h=BOLUMLER.reduce((a,b)=>a+b.hedef,0),sat=(ad,b,n,x)=>`<b>${ad}</b><span>${b}</span><span>${n}</span><span>${x}</span>`;
  return `<div class="ust"><a class="duz" href="#dersler">Bütün dersler</a><h1>Soru dağılımı</h1></div><p>80 soru, 180 dakika. Her doğru 1,25 puan, yanlış puan götürmez. ${HEDEF} puan için ${h} doğru gerekir.</p><p>Okla işaretli bölüme dokununca alt başlıkları açılır.</p>
- <div class="dag"><div class="dsat dbas"><span>Bölüm</span><span>Sorular</span><span>Kaç soru</span><span>${HEDEF} için doğru</span></div>${BOLUMLER.map(b=>{const r=sat(b.ad,`${b.bas}-${b.son}`,b.son-b.bas+1,b.hedef),g=DAG[b.id];return g?`<details${b.id==='gramer'?' open':''}><summary class="dsat">${r}</summary><p>${g[0]}</p><ul>${g[1].map(dagAlt).join('')}</ul></details>`:`<div class="dsat">${r}</div>`}).join('')}<div class="dsat">${sat('Toplam','1-80',80,h)}</div></div>
+ <div class="dag"><div class="dsat dbas"><span>Bölüm</span><span>Sorular</span><span>Kaç soru</span><span>${HEDEF} için doğru</span></div>${BOLUMLER.map(b=>{const r=sat(b.ad,`${b.bas}-${b.son}`,b.son-b.bas+1,b.hedef),g=DAG[b.id];return g?`<details><summary class="dsat">${r}</summary><p>${g[0]}</p><ul>${g[1].map(dagAlt).join('')}</ul></details>`:`<div class="dsat">${r}</div>`}).join('')}<div class="dsat">${sat('Toplam','1-80',80,h)}</div></div>
  <p style="margin-top:20px">Son sütun bir öneri: en kolay kazanılan bölümlerden daha çok doğru bekler. Alt başlık sayıları 2021-2026 arasındaki 12 Fen sınavından. Yeni sınavda küçük farklar olabilir.</p><a class="dg iki" href="#ders-harita">Sınavın haritası dersini aç</a>`;
 }
 function egilimEkran(){
