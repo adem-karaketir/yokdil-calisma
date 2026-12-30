@@ -250,10 +250,10 @@ const YILLAR=['2021','2022','2023','2024','2025','2026'];
 const yilTablo=(o,b)=>`<div class="kaydir"><table><tr><th>${b}</th>${YILLAR.map(y=>`<th>${y}</th>`).join('')}</tr>${Object.entries(o).map(([k,v])=>[k,v,YILLAR.reduce((a,y)=>a+(v[y]||0),0)]).sort((a,b)=>b[2]-a[2]).map(([k,v])=>`<tr><td>${esc(k[0].toLocaleUpperCase('tr')+k.slice(1))}</td>${YILLAR.map(y=>`<td>${v[y]||0}</td>`).join('')}</tr>`).join('')}</table></div>`;
 // alt başlıklar: [konu, ad, soru numaraları, adet, sayım, dersler]. Sayılar araclar/konu/uret-konu.py çıktısı.
 const DAG={
- gramer:['Sırası okunabilen 11 sınavın hepsinde aynıydı. Yarısı bağlaç ve edat öbeği: önce onlara çalış.',[
-  ['g-baglac','Bağlaç','12-16',5,'55 sorunun 27\'sinde doğru cevap zıtlık (although, however, while), 13\'ünde neden ve sonuç (because, as), 6\'sında koşul (if, unless).',['baglac-zit','baglac-sebep']],
-  ['g-edat','Edat','9-11',3,'66 boşluğun 25\'i üç edat: in 9, from 9, with 7. Ardından at 6, by 5, for 5.',['edat']],
-  ['g-fiil','Zaman ve fiil biçimi','7-8',2,'22 sorunun 14\'ünde iki çekimli fiil, 8\'inde to do, doing ya da done biçimi var.',['zaman-isaret','ing-to']],
+ gramer:['Sırası 12 sınavın hepsinde aynıydı. Yarısı bağlaç ve edat öbeği: önce onlara çalış.',[
+  ['g-baglac','Bağlaç','12-16',5,'60 sorunun 30\'unda doğru cevap zıtlık (although, however, while), 14\'ünde neden ve sonuç (because, as), 7\'sinde koşul (if, unless).',['baglac-zit','baglac-sebep']],
+  ['g-edat','Edat','9-11',3,'72 boşluğun 33\'ü dört edat: from 10, in 9, with 7, at 7. Ardından by 5, for 5.',['edat']],
+  ['g-fiil','Zaman ve fiil biçimi','7-8',2,'24 sorunun 15\'inde iki çekimli fiil, 9\'unda to do, doing ya da done biçimi var.',['zaman-isaret','ing-to']],
   ['g-obek','Bağlaç gibi kullanılan öbek','17-18',2,'24 sorunun 8\'inde neden (due to, because of, thanks to), 5\'inde despite, 3\'ünde as well as doğru.',['baglac-yapi']],
   ['g-ikili','İkili bağlaç','19',1,'12 soruda so ... that, either ... or, not only ... but also üçer kez doğru.',['ikili']],
   ['g-ilgi','which, where, whose','20',1,'12 sorunun 6\'sında where, 2\'sinde which doğru.',['relative']]]],
@@ -263,20 +263,20 @@ const DAG={
   ['c-obek','Edat öbeği','',2,'such as, thanks to, according to gibi sözler.',['baglac-yapi']],
   ['c-fiil','Zaman ve fiil biçimi','',2,'',['zaman-isaret','ing-to']],
   ['c-kelime','Kelime','',2,'',['kelime-soru']]]],
- cumle:['Okunabilen 126 sorunun sayımı. Adetler sınav başına ortalama.',[
-  ['s-bagli','Boşluk sonda, doğru şık bağlaçla başlıyor','',5,'126 sorunun 54\'ü. Şıkların başındaki but, because, however gibi sözleri karşılaştır.',['cumle-yapi']],
-  ['s-duz','Boşluk sonda, doğru şık düz cümle','',4,'126 sorunun 43\'ü. Bağlaç çoğunlukla sorunun başında durur: although, when, if.',['cumle-anlam']],
-  ['s-bas','Boşluk başta','',2,'126 sorunun 29\'u. 2026\'da arttı: iki sınavda 6 ve 5 soru.',['cumle-yapi']]]],
+ cumle:['132 sorunun sayımı. Adetler sınav başına ortalama.',[
+  ['s-bagli','Boşluk sonda, doğru şık bağlaçla başlıyor','',5,'132 sorunun 57\'si. Şıkların başındaki but, because, however gibi sözleri karşılaştır.',['cumle-yapi']],
+  ['s-duz','Boşluk sonda, doğru şık düz cümle','',4,'132 sorunun 44\'ü. Bağlaç çoğunlukla sorunun başında durur: although, when, if.',['cumle-anlam']],
+  ['s-bas','Boşluk başta','',2,'132 sorunun 31\'i. 2026\'da arttı: iki sınavda 6 ve 5 soru.',['cumle-yapi']]]],
  ceviri:['144 İngilizce cümlenin en az 63\'ünde although, because, when gibi bir bağlaç, en az 29\'unda which, who, where var.',[
   ['t-en','İngilizceden Türkçeye','42-47',6,'',['ceviri-en-tr','ceviri-kalip']],
   ['t-tr','Türkçeden İngilizceye','48-53',6,'',['ceviri-tr-en']]]],
- okuma:['Beş parça, üçer soru. Okunabilen 174 sorunun sayımı, adetler sınav başına ortalama.',[
-  ['o-ayrinti','Ayrıntı','',8,'174 sorunun 92\'si. Cevap parçada yazılı, yerini bulmak yeter.',['okuma-bul']],
-  ['o-ana','Ana fikir ve başlık','',2,'174 sorunun 22\'si.',['okuma-ana']],
-  ['o-dogru','Hangisi doğru?','',2,'174 sorunun 21\'i. Her şıkkı parçada ayrı ayrı ararsın.',['okuma-kelime']],
-  ['o-cikarim','Çıkarım','',1,'174 sorunun 14\'ü.',['okuma-ana']],
-  ['o-amac','Yazarın amacı','',1,'174 sorunun 13\'ü.',['okuma-ana']],
-  ['o-diger','Yanlış olan, yazarın tavrı, kelime anlamı','',1,'174 sorunun 12\'si.',['okuma-ana']]]]};
+ okuma:['Beş parça, üçer soru. 180 sorunun sayımı, adetler sınav başına ortalama.',[
+  ['o-ayrinti','Ayrıntı','',8,'180 sorunun 96\'sı. Cevap parçada yazılı, yerini bulmak yeter.',['okuma-bul']],
+  ['o-ana','Ana fikir ve başlık','',2,'180 sorunun 23\'ü.',['okuma-ana']],
+  ['o-dogru','Hangisi doğru?','',2,'180 sorunun 21\'i. Her şıkkı parçada ayrı ayrı ararsın.',['okuma-kelime']],
+  ['o-cikarim','Çıkarım','',1,'180 sorunun 15\'i.',['okuma-ana']],
+  ['o-amac','Yazarın amacı','',1,'180 sorunun 13\'ü.',['okuma-ana']],
+  ['o-diger','Yanlış olan, yazarın tavrı, kelime anlamı','',1,'180 sorunun 12\'si.',['okuma-ana']]]]};
 const konuId=k=>SORU.filter(q=>KON[q.id]===k&&!q.eksik&&!kilitli(q.sinav)).map(q=>q.id);
 const dagAlt=([k,ad,no,n,not,ders])=>{const a=konuId(k).length;return `<li><div class="dsat"><b>${ad}</b><span>${no}</span><span>${n}</span><span></span></div>${not?`<p>${not}</p>`:''}<div class="dbag">${a?`<button class="duz" data-is="konucoz" data-x="${k}">${a} soru çöz</button>`:''}${ders.map(d=>`<a href="#ders-${d}">${esc(DERS[d].ad)}</a>`).join('')}</div></li>`};
 function dagilimEkran(){
@@ -289,7 +289,7 @@ function egilimEkran(){
  if(!yuklendi)return yok();
  const H=['A','B','C','D','E'],BA={kelime:'Kelime',gramer:'Dil bilgisi',cloze:'Boşluklu parça',cumle_tamamlama:'Cümle tamamlama',ceviri_en_tr:'Çeviri, İngilizceden',ceviri_tr_en:'Çeviri, Türkçeden',paragraf_tamamlama:'Paragraf tamamlama',alakasiz:'Anlamı bozan cümle',okuma:'Okuma'};
  return `<div class="ust"><a class="duz" href="#dersler">Bütün dersler</a><h1>Sınav eğilimleri</h1></div>
- <p>2021-2026 arasındaki 12 Fen sınavından okunabilen 932 sorunun sayımı. Her yıl iki sınavın toplamı. 2023'te 16, 2025'te 12 soru eksik, bu yüzden o yıllar biraz düşük görünür.</p>
+ <p>2021-2026 arasındaki 12 Fen sınavının 960 sorusunun hepsi sayıldı. Her yıl iki sınavın toplamı.</p>
  <h2>Doğru cevap olan bağlaç türleri</h2><p>En çok zıtlık soruluyor, ardından neden ve sonuç geliyor. Bağlaç çalışmaya bu ikisinden başla.</p>${yilTablo(EGI.baglac,'Tür')}
  <h2>Cümle tamamlamada boşluğun yeri</h2><p>Boşluğun başta olduğu sorular 2026'da arttı. İki biçime de hazır ol.</p>${yilTablo(EGI.bosluk,'Yer')}
  <h2>Okuma soruları ne soruyor?</h2><p>Yarısından çoğu ayrıntı sorusu. Cevap parçada yazılı, yerini bulmak yeter.</p>${yilTablo(EGI.okuma,'Tür')}

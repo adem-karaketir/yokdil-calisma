@@ -19,17 +19,17 @@ window.CIKIS=async()=>{
  try{for(const k of ['yd-kopya:','yd-bekle:'])localStorage.removeItem(k+O.ad)}catch{}
  GIRISE();return true;
 };
-const ekle=s=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=s;e.onload=ok;e.onerror=no;document.body.append(e)});
+const ekle=s=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=s+'?v='+window.SURUM;e.onload=ok;e.onerror=no;document.body.append(e)});
 // Çıkmış sorular şifreli pakette durur, anahtarı yalnız izinli hesaba gelir
 const ACIK={};let paket=null;
 const coz=async a=>{
- const b=new Uint8Array(await (await fetch('data/paket.bin')).arrayBuffer()),k=await crypto.subtle.importKey('raw',Uint8Array.from(atob(a),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
+ const b=new Uint8Array(await (await fetch('data/paket.bin?v='+window.SURUM)).arrayBuffer()),k=await crypto.subtle.importKey('raw',Uint8Array.from(atob(a),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
  const d=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12));
  return new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
 };
 window.VERI=async f=>{
  if(O.tam&&O.paket){paket??=coz(O.paket);const p=await paket;if(Object.hasOwn(p,f))return p[f]}
- const r=await fetch('data/'+f);if(!r.ok)throw f;return r.json();
+ const r=await fetch('data/'+f+'?v='+window.SURUM);if(!r.ok)throw f;return r.json();
 };
 async function basla(){
  window.OTURUM=O;document.body.classList.remove('girisli');E.innerHTML='<p class="bos">Uygulama açılıyor.</p>';
