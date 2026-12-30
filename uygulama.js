@@ -96,6 +96,7 @@ async function dilAc(x){dilYap(x);await aciklamaEn();ciz(false)}
 async function aciklamaEn(){if(DIL!=='en'||P.aen||!SORU.length)return;const a=await al('aciklama-en.json').catch(()=>null);if(a){P.aen=1;for(const q of SORU)if(q.e||a[q.id])EN[q.aciklama]=q.e||a[q.id]}}
 const git=h=>{if(location.hash==='#'+h)ciz();else location.hash=h};
 function ciz(ust=true){
+ hedefKur(V.ayar.hedef||70);
  const h=(location.hash.slice(1)||'bugun');
  const ana=h.startsWith('ders-')||h==="karne"||h==="dagilim"||h==="egilim"||h==='tekrar'||h==='gunluk'?'dersler':h==='coz'||h==='zayif'?'sorular':h==='kart'||h==='resimler'||h==='sorukelime'?'kelime':h.startsWith('sinav')||h.startsWith('rapor')?'deneme':h==='plan'?'durum':h==='planlar'?'bugun':h;
  document.body.dataset.odak=['coz','kart','sinav'].includes(h)&&yuklendi?h:'';if(ust)tabakaKapat();$('#soz').matches?.('[popover]')&&$('#soz').hidePopover?.();
@@ -130,9 +131,10 @@ function bugunEkran(){
    :`<section class="sira1"><h2>Bugünün görevleri bitti</h2><p>${yarin?`Yarın: ${yarin.is.filter(g=>g.k!=='yanlis').map(g=>esc(CV(GB(g)[0]))).join(', ')}.`:'Yarın sınav. Erken yat.'}</p><button class="dg kalem" data-is="coz" data-b="${zayif()}">Biraz daha: ${BOL[zayif()].ad}</button></section>`)
    +(zayifKural().length>1?`<p class="planalt"><a href="#zayif">Zayıf kuralların: ${zayifKural().length} kural tekrar bekliyor</a></p>`:'')+`<h2>Bugünün listesi</h2><ul class="gorev">${q.is.map(g=>gorevSatir(g,q.t)).join('')}</ul>`;
  }
+ if(kalan>0&&V.ayar.hedef==null&&KAYIT.durum!=='okunuyor')gv=hedefKart()+(PLAN.length?gv:'');
  return `<header class="gunbas"><h1>${kalan>0?`Sınava ${kalan} gün`:kalan===0?'Bugün sınav var':'YÖKDİL Fen'}</h1>${sr>1?`<p>${sr} gündür ara vermedin</p>`:''}${haftaSerit(t)}</header>
  ${basvuruKart(t)}${gv}
- <section class="form"><h2>${mev<30?'70 puan böyle görünüyor':`Tahmini puanın ${pt}`}</h2><p>${mev<30?'80 soruluk optik formun. Dolu daireler başlangıç için varsayılan doğrular, koyu çerçeveler hedefin. Soru çözdükçe seninkine dönüşür.':'Dolu daireler beklenen doğruların, koyu çerçeveler 70 için gerekenler.'}</p>${optik()}</section>
+ <section class="form"><h2>${mev<30?`${HEDEF} puan böyle görünüyor`:`Tahmini puanın ${pt}`}</h2><p>${mev<30?'80 soruluk optik formun. Dolu daireler başlangıç için varsayılan doğrular, koyu çerçeveler hedefin. Soru çözdükçe seninkine dönüşür.':`Dolu daireler beklenen doğruların, koyu çerçeveler ${HEDEF} için gerekenler.`}</p>${optik()}<button class="dg iki" data-is="hedefac">Hedefini değiştir</button></section>
  ${tekil.length&&kalan>0?`<h2>Geride kalanlar</h2><ul class="liste">${tekil.slice(0,6).map(g=>g.k==='ders'?`<li><a href="#ders-${g.x}"><h3>${esc(DERS[g.x].ad)}</h3><span class="durum">${DERS[g.x].dk} dk</span></a></li>`:`<li><a href="#deneme"><h3>${g.x} denemesi</h3><span class="durum">180 dk</span></a></li>`).join('')}</ul>`:''}
  ${PLAN.length&&kalan>0?`<p class="planalt"><span>Planın: ${planAd()}</span> <a href="#planlar">Planı değiştir</a></p>`:''}<p class="es">${esitYazi()}</p>`;
 }
@@ -197,6 +199,9 @@ function basvuruKart(t){
  const g=t>'2027-01-20';
  return `<aside class="basvuru"><div><b>${g?'Geç başvuru günü 28 Ocak':'Sınav başvurusu 12-20 Ocak'}</b><p>${g?'Normal başvuru bitti. Başvurmadıysan son şansın bu gün.':'Başvurmadan sınava giremezsin. Planından bağımsız, bu tarih değişmez.'}</p></div><div class="sira"><a class="dg iki" href="https://ais.osym.gov.tr" target="_blank" rel="noopener">ÖSYM sayfası</a><button class="dg iki" data-is="basvurdum">Başvurdum</button></div></aside>`;
 }
+// hedef puan: ilk açılışta sorulur, Bugün ve Durum ekranından değişir
+const hedefSec=()=>`<div class="hsec"><button data-is="hd" data-x="-5" aria-label="Hedefi 5 puan azalt">−</button><p aria-live="polite"><b data-hd="p">${P.hd}</b><span data-hd="d">${dogruSay(P.hd)} doğru gerekir</span></p><button data-is="hd" data-x="5" aria-label="Hedefi 5 puan artır">+</button></div>`;
+const hedefKart=()=>{P.hd??=HEDEF;return `<section class="sira1"><h2>Hedef puanın kaç?</h2><p>Bölüm hedeflerin buna göre hesaplanır. İstediğin zaman değiştirebilirsin.</p>${hedefSec()}<button class="dg kalem" data-is="hdkaydet">Hedefimi kaydet</button></section>`};
 function baslaKart(){
  const a=V.ayar;
  if(!a.plan)return `<section class="sira1"><p class="kac">Takvim henüz başlamadı</p><h2>Çalışma planını seç</h2><p>${PLANLAR.length} seçenek var. Takvim, başladığın günden sınava kadar kalan güne göre kurulur.</p><div class="sira"><a class="dg kalem" href="#planlar">Planları gör</a>${V.ayar.sev?'':'<button class="dg cam" data-is="seviye">Önce seviye testi, 20 soru</button>'}</div></section>`;
@@ -282,8 +287,8 @@ const konuId=k=>SORU.filter(q=>KON[q.id]===k&&!q.eksik&&!kilitli(q.sinav)).map(q
 const dagAlt=([k,ad,no,n,not,ders])=>{const a=konuId(k).length;return `<li><div class="dsat"><b>${ad}</b><span>${no}</span><span>${n}</span><span></span></div>${not?`<p>${not}</p>`:''}<div class="dbag">${a?`<button class="duz" data-is="konucoz" data-x="${k}">${a} soru çöz</button>`:''}${ders.map(d=>`<a href="#ders-${d}">${esc(DERS[d].ad)}</a>`).join('')}</div></li>`};
 function dagilimEkran(){
  const h=BOLUMLER.reduce((a,b)=>a+b.hedef,0),sat=(ad,b,n,x)=>`<b>${ad}</b><span>${b}</span><span>${n}</span><span>${x}</span>`;
- return `<div class="ust"><a class="duz" href="#dersler">Bütün dersler</a><h1>Soru dağılımı</h1></div><p>80 soru, 180 dakika. Her doğru 1,25 puan, yanlış puan götürmez. 70 puan için ${h} doğru gerekir.</p><p>Okla işaretli bölüme dokununca alt başlıkları açılır.</p>
- <div class="dag"><div class="dsat dbas"><span>Bölüm</span><span>Sorular</span><span>Kaç soru</span><span>70 için doğru</span></div>${BOLUMLER.map(b=>{const r=sat(b.ad,`${b.bas}-${b.son}`,b.son-b.bas+1,b.hedef),g=DAG[b.id];return g?`<details${b.id==='gramer'?' open':''}><summary class="dsat">${r}</summary><p>${g[0]}</p><ul>${g[1].map(dagAlt).join('')}</ul></details>`:`<div class="dsat">${r}</div>`}).join('')}<div class="dsat">${sat('Toplam','1-80',80,h)}</div></div>
+ return `<div class="ust"><a class="duz" href="#dersler">Bütün dersler</a><h1>Soru dağılımı</h1></div><p>80 soru, 180 dakika. Her doğru 1,25 puan, yanlış puan götürmez. ${HEDEF} puan için ${h} doğru gerekir.</p><p>Okla işaretli bölüme dokununca alt başlıkları açılır.</p>
+ <div class="dag"><div class="dsat dbas"><span>Bölüm</span><span>Sorular</span><span>Kaç soru</span><span>${HEDEF} için doğru</span></div>${BOLUMLER.map(b=>{const r=sat(b.ad,`${b.bas}-${b.son}`,b.son-b.bas+1,b.hedef),g=DAG[b.id];return g?`<details${b.id==='gramer'?' open':''}><summary class="dsat">${r}</summary><p>${g[0]}</p><ul>${g[1].map(dagAlt).join('')}</ul></details>`:`<div class="dsat">${r}</div>`}).join('')}<div class="dsat">${sat('Toplam','1-80',80,h)}</div></div>
  <p style="margin-top:20px">Son sütun bir öneri: en kolay kazanılan bölümlerden daha çok doğru bekler. Alt başlık sayıları 2021-2026 arasındaki 12 Fen sınavından. Yeni sınavda küçük farklar olabilir.</p><a class="dg iki" href="#ders-harita">Sınavın haritası dersini aç</a>`;
 }
 function egilimEkran(){
@@ -306,7 +311,7 @@ function karneEkran(){
  <p>${TAK.length} taktik. Her birinin altında ne görünce ne yapacağın${ORN.GRA1?', bir örnek soru':''} ve kaç soruda tuttuğu yazıyor.</p>
  <div class="tkbol">${g.map(b=>`<button class="dg iki" data-is="takbol" data-x="${b}">${esc(BOL[b]?.ad||b)}</button>`).join('')}</div>
  <p>Her taktik 2021-2026 arasındaki 12 Fen sınavında denendi. Kırmızı çizgi rastgele işaretlemenin ne kadar tuttuğunu gösterir. Çubuk çizgiye yakınsa o taktiğe tek başına güvenme.</p>
- ${OLCUM?.karne?`<p class="uyari">${esc(OLCUM.karne)}</p>`:''}
+ ${OLCUM?.karne?`<p class="uyari">${esc(CV(OLCUM.karne).replace(/(hedef(?:in)?|target is) 70/,`$1 ${HEDEF}`))}</p>`:''}
  ${g.map(b=>`<h2 id="tk-${b}" tabindex="-1">${esc(BOL[b]?.ad||b)}</h2>${TAK.filter(t=>t.bolum===b).sort((x,y)=>(y.tutan/y.uygulanan-(y.taban||20)/100)-(x.tutan/x.uygulanan-(x.taban||20)/100)).map(taktikKart).join('')}`).join('')||'<p>Ölçümler henüz eklenmedi.</p>'}`;
 }
 // ---- kelime
@@ -598,8 +603,8 @@ function durumEkran(){
  const b=bolumDurum(),d=Object.entries(V.deneme).filter(([,x])=>x.bitti).sort((x,y)=>x[1].bitti-y[1].bitti),n=Object.keys(V.cevap).length;
  return `<header class="bant"><h1>${olculen()<30?'Tahmin için çözülen soru':'Tahmini puan'}</h1><p class="buyuk">${olculen()<30?`${olculen()}/30`:tahminPuan()}</p><p>${olculen()<30?'Puan tahmini, ipucusuz 30 soru çözünce burada görünür.':'Her bölümdeki son 40 ipucusuz ilk cevabından hesaplanır. Kesin sonuç değildir.'}</p></header>
  <div class="uc-sayi"><div><b>${n}</b><span>çözülen soru</span></div><div><b>${Object.keys(V.kelime).length}</b><span>çalışılan kelime</span></div><div><b>${seri()}</b><span>gün üst üste</span></div></div>
- <h2>Bölümler</h2><p class="soluk">Kırmızı çizgi 70 puan için gereken orandır.</p>${cubuklar(b.map(x=>({ad:x.ad,o:x.tahmin/x.n,h:x.hedef/x.n,y:`${Math.round(x.tahmin)} / ${x.hedef}`})))}
- ${TAM?'<h2>Denemeler</h2>':''}${!TAM?'':d.length?cubuklar(d.map(([,x])=>({ad:x.s,o:puan(x).puan/100,h:.7,y:puan(x).puan+' puan'}))):'<p>İlk denemeni bitirince puanın burada görünür.</p>'}
+ <div class="baslik2"><h2>${`Hedefin ${HEDEF} puan`}</h2><button class="dg iki" data-is="hedefac">Hedefini değiştir</button></div><p class="soluk">Kırmızı çizgi ${HEDEF} puan için gereken orandır.</p>${cubuklar(b.map(x=>({ad:x.ad,o:x.tahmin/x.n,h:x.hedef/x.n,y:`${Math.round(x.tahmin)} / ${x.hedef}`})))}
+ ${TAM?'<h2>Denemeler</h2>':''}${!TAM?'':d.length?cubuklar(d.map(([,x])=>({ad:x.s,o:puan(x).puan/100,h:HEDEF/100,y:puan(x).puan+' puan'}))):'<p>İlk denemeni bitirince puanın burada görünür.</p>'}
  <h2>Takvim</h2>${PLAN.length?"<p>Dolu daire çalıştığın gün"+(TAM?", sarı daire deneme günü":"")+". Bir güne dokun, görevlerini gör.</p>"+takvim()+'<div class="sira"><a class="dg iki" href="#plan">Liste olarak aç</a><a class="dg iki" href="#planlar">Planı değiştir</a></div>':'<p>Takvim, planını seçip başlayınca burada görünür.</p><a class="dg iki" href="#planlar">Planları gör</a>'}<div class="hesap"><p>Kullanıcı adın: <b data-ham>${esc(OTURUM.ad)}</b></p><button class="dg iki" data-is="cikis">Çıkış yap</button></div><p class="es">${esitYazi()}</p>`;
 }
 function planEkran(){
@@ -613,6 +618,9 @@ const IS={
  plankaydet:b=>{degis('ayar',{plan:b.dataset.x});P.psec='';bildir('Planın kaydedildi. Hazır olduğun gün Bugün başla düğmesine bas.');git('bugun')},
  planbasla:b=>{const t=bugun(),[d,n]=bitenler();degis('ayar',{plan:b.dataset.x||V.ayar.plan,bas:t,ilk:V.ayar.ilk||t,bitenD:d,bitenN:n});P.psec='';planYenile();bildir('Takvim bugünden başladı.');git('bugun')},
  basvurdum:()=>{degis('ayar',{basvuru:1});ciz(false)},
+ hedefac:()=>{P.hd=HEDEF;tabaka('Hedef puanın',`<p>Bölüm hedeflerin buna göre hesaplanır.</p>${hedefSec()}<button class="dg tam" data-is="hdkaydet">Hedefimi kaydet</button>`)},
+ hd:b=>{P.hd=Math.min(100,Math.max(30,P.hd+ +b.dataset.x));document.querySelectorAll('[data-hd=p]').forEach(e=>e.textContent=P.hd);document.querySelectorAll('[data-hd=d]').forEach(e=>e.textContent=CV(`${dogruSay(P.hd)} doğru gerekir`))},
+ hdkaydet:()=>{degis('ayar',{hedef:P.hd});P.hd=null;tabakaKapat();ciz(false);bildir('Hedefin kaydedildi.')},
  tema:()=>{geceYap(!GECE);degis('ayar',{gece:GECE});ciz(false)},
  dil:()=>{const x=DIL==='en'?'tr':'en';degis('ayar',{dil:x});dilAc(x)},
  tik:b=>{const v=V.gun[b.dataset.t]?.[b.dataset.k];degis('gun',{[b.dataset.t]:{[b.dataset.k]:v?0:1}});ciz(false)},

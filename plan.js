@@ -4,6 +4,18 @@ const B={kelime:'Kelime',gramer:'Dil bilgisi',cloze:'Boşluklu parça',cumle:'C�
 window.BOLUMLER=[
  {id:'kelime',ad:B.kelime,bas:1,son:6,hedef:4},{id:'gramer',ad:B.gramer,bas:7,son:20,hedef:10},{id:'cloze',ad:B.cloze,bas:21,son:30,hedef:7},{id:'cumle',ad:B.cumle,bas:31,son:41,hedef:7},
  {id:'ceviri',ad:B.ceviri,bas:42,son:53,hedef:11},{id:'paragraf',ad:B.paragraf,bas:54,son:59,hedef:4},{id:'alakasiz',ad:B.alakasiz,bas:60,son:65,hedef:4},{id:'okuma',ad:B.okuma,bas:66,son:80,hedef:9}];
+// Hedef puan kişiye göre: bölüm hedefleri 70 puanlık (56 doğru) dağılımdan ölçeklenir. Altında rastgele payına (beşte bir), üstünde bölümün tamamına doğru.
+const TABAN=BOLUMLER.map(b=>b.hedef);
+window.HEDEF=70;window.dogruSay=p=>Math.ceil(p/1.25);
+window.hedefKur=p=>{
+ p=Math.min(100,Math.max(30,Math.round(+p)||70));window.HEDEF=p;
+ const N=dogruSay(p),x=BOLUMLER.map((b,i)=>{const n=b.son-b.bas+1,h=TABAN[i];return N>=56?h+(N-56)/24*(n-h):n/5+(N-16)/40*(h-n/5)}),t=x.map(Math.floor);
+ let k=N-t.reduce((a,b)=>a+b,0);for(const i of x.map((v,i)=>i).sort((a,b)=>(x[b]-t[b])-(x[a]-t[a]))){if(k<=0)break;t[i]++;k--}
+ BOLUMLER.forEach((b,i)=>{b.hedef=t[i]});
+ const d=window.DERSLER?.find(d=>d.id==='harita');
+ if(d){d.ad=`Sınavın haritası: ${N} doğru nereden gelir`;d.ozet=`80 soru, 180 dakika, yanlış doğruyu götürmüyor. ${p} puan için ${N} doğru gerekiyor.`;
+  const tb=d.blok.filter(b=>b.t==='tablo');BOLUMLER.forEach((b,i)=>{tb[0].s[i][3]=String(b.hedef)});tb[0].s[8][3]=String(N);tb[1].s.find(s=>s[0]==='Hedef')[1]=String(p)}
+};
 window.SINAV_GUNU='2027-02-28';
 // [sınav, tarih (plan kurulunca dolar), ad]
 window.DENEMELER=[['2021/1','','Seviye denemesi'],['2022/1','','2. deneme'],['2023/2','','3. deneme'],['2024/1','','4. deneme'],['2025/1','','5. deneme'],['2026/1','','6. deneme'],['2026/2','','Son deneme']];
