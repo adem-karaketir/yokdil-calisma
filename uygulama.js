@@ -73,7 +73,7 @@ const metin=(s,isaretli)=>isaretli?isaretle(s).map(p=>p.tur?`<mark data-tur="${p
 // ---- menü ve yönlendirme
 const IK={bugun:'<path d="M5 4h14v16H5zM8.5 9h7M8.5 13h7M8.5 17h4"/>',dersler:'<path d="M4 5c3-1 6-.5 8 1 2-1.500 5-2 8-1v13c-3-1-6-.5-8 1-2-1.500-5-2-8-1zM12 6v13"/>',kelime:'<rect x="4" y="7" width="13" height="13" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/>',sorular:'<circle cx="6" cy="7" r="2"/><circle cx="6" cy="17" r="2"/><path d="M11 7h9M11 17h9"/>',deneme:'<circle cx="12" cy="13" r="7.500"/><path d="M12 9v4l3 2M9.500 2.500h5"/>',durum:'<path d="M5 20v-6M12 20V5M19 20v-9"/>'};
 const MENU=[['bugun','Bugün'],['dersler','Taktik'],['kelime','Kelime'],['sorular','Soru'],...(TAM?[['deneme','Deneme']]:[]),['durum','Durum']];
-const SV={kapat:'<path d="M6 6l12 12M18 6L6 18"/>',goz:'<path d="M2.5 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/>',gozk:'<path d="M4 4l16 16M9.500 5.800A9.500 9.500 0 0 1 12 5.500c6 0 9.500 6.500 9.500 6.500a17 17 0 0 1-3 3.700M6 7.700A17 17 0 0 0 2.500 12S6 18.500 12 18.500c1.500 0 2.800-.400 4-1"/>',ipucu:'<path d="M9 18h6M10 21h4M8.500 15C6.800 13.800 6 12 6 10a6 6 0 0 1 12 0c0 2-.800 3.800-2.500 5z"/>',kitap:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6"/>',boya:'<path d="M14 4l6 6-8 8H8l-2-2v-4zM4 21h16"/>',ok:'<path d="M9 5l7 7-7 7"/>',ses:'<path d="M4 10v4h4l5 4V6L8 10zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/>',form:'<circle cx="6" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',yildiz:'<path d="M12 3.500l2.600 5.400 5.900.800-4.300 4.100 1 5.900L12 16.900l-5.200 2.800 1-5.900L3.500 9.700l5.900-.800z"/>'};
+const SV={ay:'<path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/>',gunes:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M5.600 18.400l1.400-1.400M17 7l1.400-1.400"/>',kapat:'<path d="M6 6l12 12M18 6L6 18"/>',goz:'<path d="M2.5 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/>',gozk:'<path d="M4 4l16 16M9.500 5.800A9.500 9.500 0 0 1 12 5.500c6 0 9.500 6.500 9.500 6.500a17 17 0 0 1-3 3.700M6 7.700A17 17 0 0 0 2.500 12S6 18.500 12 18.500c1.500 0 2.800-.400 4-1"/>',ipucu:'<path d="M9 18h6M10 21h4M8.500 15C6.800 13.800 6 12 6 10a6 6 0 0 1 12 0c0 2-.800 3.800-2.500 5z"/>',kitap:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6"/>',boya:'<path d="M14 4l6 6-8 8H8l-2-2v-4zM4 21h16"/>',ok:'<path d="M9 5l7 7-7 7"/>',ses:'<path d="M4 10v4h4l5 4V6L8 10zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/>',form:'<circle cx="6" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',yildiz:'<path d="M12 3.500l2.600 5.400 5.900.800-4.300 4.100 1 5.900L12 16.900l-5.200 2.800 1-5.900L3.500 9.700l5.900-.800z"/>'};
 const ik=a=>`<svg class="iko" viewBox="0 0 24 24" aria-hidden="true">${SV[a]}</svg>`;
 const ustBar=(is,ad,i,n,ek='')=>`<div class="odakust"><button class="yuv" data-is="${is}" aria-label="${ad}">${ik('kapat')}</button><div class="ilerle" role="progressbar" aria-label="İlerleme" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${i}"><b style="transform:scaleX(${n?i/n:0})"></b></div><span class="durum">${Math.min(i+1,n)}/${n}</span>${ek}</div>`;
 const arac=(is,ikon,ad,ek='')=>`<button class="alet" data-is="${is}" ${ek}>${ik(ikon)}<span>${ad}</span></button>`;
@@ -90,20 +90,21 @@ function sozAc(el,bas,x,k){
  const r=[...el.getClientRects()][0],g=b.offsetWidth,y=b.offsetHeight,ust=r.top-y-10,sol=Math.max(12,Math.min(innerWidth-g-12,r.left+r.width/2-g/2));
  const alt=ust<8;b.style.left=sol+'px';b.style.top=(alt?r.bottom+10:ust)+'px';b.style.transformOrigin=`${r.left+r.width/2-sol}px ${alt?'0':'100%'}`;
 }
+const temaDugme=()=>`<button class="dilb" data-is="tema">${ik(GECE?'gunes':'ay')}<span>${GECE?'Gündüz':'Gece'}</span></button>`;
 const dilDugme=()=>`<button class="dilb" data-is="dil" data-ham lang="${DIL==='en'?'tr':'en'}">${DIL==='en'?'Türkçe':'English'}</button>`;
 async function dilAc(x){dilYap(x);await aciklamaEn();ciz(false)}
 async function aciklamaEn(){if(DIL!=='en'||P.aen||!SORU.length)return;const a=await al('aciklama-en.json').catch(()=>null);if(a){P.aen=1;for(const q of SORU)if(q.e||a[q.id])EN[q.aciklama]=q.e||a[q.id]}}
 const git=h=>{if(location.hash==='#'+h)ciz();else location.hash=h};
 function ciz(ust=true){
  const h=(location.hash.slice(1)||'bugun');
- const ana=h.startsWith('ders-')||h==="karne"||h==="dagilim"||h==="egilim"||h==='tekrar'||h==='gunluk'?'dersler':h==='coz'||h==='zayif'?'sorular':h==='kart'||h==='resimler'?'kelime':h.startsWith('sinav')||h.startsWith('rapor')?'deneme':h==='plan'?'durum':h==='planlar'?'bugun':h;
+ const ana=h.startsWith('ders-')||h==="karne"||h==="dagilim"||h==="egilim"||h==='tekrar'||h==='gunluk'?'dersler':h==='coz'||h==='zayif'?'sorular':h==='kart'||h==='resimler'||h==='sorukelime'?'kelime':h.startsWith('sinav')||h.startsWith('rapor')?'deneme':h==='plan'?'durum':h==='planlar'?'bugun':h;
  document.body.dataset.odak=['coz','kart','sinav'].includes(h)&&yuklendi?h:'';if(ust)tabakaKapat();$('#soz').matches?.('[popover]')&&$('#soz').hidePopover?.();
  $('#menu').innerHTML='<b>YÖKDİL Fen</b>'+MENU.map(([i,a])=>`<a href="#${i}"${i===ana?' aria-current="page"':''} data-m="${i}"${ana==='deneme'&&i==='sorular'?' data-ust="1"':''}><span class="mik"><svg viewBox="0 0 24 24" aria-hidden="true">${IK[i]}</svg></span>${a}</a>`).join('');
  clearInterval(P.saat);
- $('#menu').insertAdjacentHTML('beforeend',dilDugme());
- const f=h.startsWith('ders-')?()=>dersEkran(h.slice(5)):h.startsWith('rapor-')?()=>raporEkran(h.slice(6)):{bugun:bugunEkran,dersler:derslerEkran,karne:karneEkran,egilim:egilimEkran,dagilim:dagilimEkran,tekrar:tekrarEkran,zayif:zayifEkran,gunluk:gunlukEkran,resimler:resimEkran,kelime:kelimeEkran,kart:kartEkran,sorular:sorularEkran,coz:cozEkran,deneme:TAM?denemeEkran:sorularEkran,sinav:TAM?sinavEkran:sorularEkran,durum:durumEkran,plan:planEkran,planlar:planlarEkran}[h]||bugunEkran;
+ $('#menu').insertAdjacentHTML('beforeend',`<div class="ustdg">${temaDugme()}${dilDugme()}</div>`);
+ const f=h.startsWith('ders-')?()=>dersEkran(h.slice(5)):h.startsWith('rapor-')?()=>raporEkran(h.slice(6)):{bugun:bugunEkran,dersler:derslerEkran,karne:karneEkran,egilim:egilimEkran,dagilim:dagilimEkran,tekrar:tekrarEkran,zayif:zayifEkran,gunluk:gunlukEkran,resimler:resimEkran,sorukelime:soruKelEkran,kelime:kelimeEkran,kart:kartEkran,sorular:sorularEkran,coz:cozEkran,deneme:TAM?denemeEkran:sorularEkran,sinav:TAM?sinavEkran:sorularEkran,durum:durumEkran,plan:planEkran,planlar:planlarEkran}[h]||bugunEkran;
  const ak=document.activeElement,af=!ust&&E.contains(ak)&&ak.dataset.is?['is','h','i','k','x'].filter(k=>ak.dataset[k]!=null).map(k=>`[data-${k}="${CSS.escape(ak.dataset[k])}"]`).join(''):'',pk=!ust?E.querySelector('.parca')?.scrollTop:null;
- E.innerHTML=(['bugun','dersler','durum'].includes(h)?dilDugme():'')+f();document.body.dataset.odak=E.querySelector('.dok')?h:'';
+ E.innerHTML=(['bugun','dersler','kelime','durum'].includes(h)?`<div class="ustdg">${temaDugme()}${dilDugme()}</div>`:'')+f();document.body.dataset.odak=E.querySelector('.dok')?h:'';
  const pr=E.querySelector('.parca');if(pr){if(pk!=null)pr.scrollTop=pk;else{const bo=pr.querySelector('.bosluk');if(bo)pr.scrollTop=Math.max(0,bo.offsetTop-pr.clientHeight/2)}}
  if(af)E.querySelector(af)?.focus({preventScroll:true});P.vur=null;
  E.querySelectorAll('table.uc').forEach(t=>{const b=[...t.rows[0].cells].map(c=>c.textContent);t.querySelectorAll('td').forEach(c=>{if(c.cellIndex)c.dataset.l=b[c.cellIndex]})});
@@ -313,15 +314,26 @@ function kelimeEkran(){
  if(!yuklendi)return yok();
  const b=kelBekleyen().length,o=Object.values(V.kelime),sag=o.filter(x=>x[0]>=4).length,yn=Math.min(Math.max(0,gunKel()-kelBugunYeni()),KEL.length-o.length),q=(P.ara||'').toLocaleLowerCase('tr');
  const l=q?KEL.filter(k=>k.k.toLowerCase().includes(q)||k.tr.toLocaleLowerCase('tr').includes(q)):KEL;
- return `<div class="ust"><h1>Kelime</h1></div><p>Çıkmış sınavlarda en çok geçen ${KEL.length} kelime, önem sırasıyla. Yeni kelimede önce anlamını tahmin edersin. Sonra aynı kelime her gelişinde başka bir etkinlikle sorulur, bildikçe seyrekleşir.</p>
+ return `<div class="ust"><h1>Kelime</h1></div><p>Çıkmış sınavlardan ${KEL.length} kelime, önem sırasıyla. Yeni kelimede önce anlamını tahmin edersin. Sonra aynı kelime her gelişinde başka bir etkinlikle sorulur, bildikçe seyrekleşir.</p>
  <section class="sira1"><p class="kac">Bugün</p><h2>${b?`${b} tekrar${yn?` ve ${yn} yeni kelime`:''}`:yn?`${yn} yeni kelime`:'Bugünün kelimeleri bitti'}</h2><div class="sira">${b||yn?`<button class="dg kalem" data-is="kart" data-n="${gunKel()}">Başla</button>${b&&yn?'<button class="dg cam" data-is="kart" data-n="0">Yalnız tekrarlar</button>':''}`:'<button class="dg kalem" data-is="kart" data-n="-10">10 kelime daha</button>'}</div></section>
+ <a class="skl" href="#sorukelime"><b>Kelime sorusu kelimeleri</b><span>${soruKel().length} kelime, 12 sınavın ilk altı sorusundan</span></a>
  <h2>Etkinlikler</h2><p>Öğrendiğin kelimelerle kısa turlar. Yanıldığın kelime yarınki tekrara eklenir.</p>
  <div class="etkin">${ETKIN.filter(e=>e[0]!=='bosluk'||KEL.some(k=>k.o)).map(([m,ad,ne])=>`<button data-is="etkin" data-x="${m}"><b>${ad}</b><span>${ne}</span></button>`).join('')}<a href="#resimler"><b>Resimli kartlar</b><span>Resimler ve bağlaç şemaları</span></a></div>
  <div class="yigin" role="img" aria-label="${KEL.length} kelimenin ${o.length} tanesi görüldü, ${sag} tanesi sağlam"><b style="width:${sag/KEL.length*100}%"></b><i style="width:${(o.length-sag)/KEL.length*100}%"></i></div>
  <p class="aciklama"><span class="s1">${sag} sağlam</span><span class="s2">${o.length-sag} öğreniliyor</span><span class="s3">${KEL.length-o.length} sırada</span></p>
  <div class="baslik2"><h2>Kelime listesi</h2><button class="dg iki" data-is="gizle" aria-pressed="${!P.acik}">${P.acik?'Anlamları gizle':'Anlamları göster'}</button></div><p>Önce anlamı kendin söyle, sonra satıra dokunup bak.</p><label class="soluk" for="ara">İngilizce ya da Türkçe ara</label><input class="ara" id="ara" type="search" autocomplete="off" value="${esc(P.ara||'')}"><div id="kl">${kelListe(l)}</div>`;
 }
-const kelListe=l=>`<table><thead><tr><th>Kelime</th><th>Anlamı</th><th>Geçiş</th></tr></thead><tbody>${l.slice(0,P.kn||60).map(k=>`<tr><td class="en">${esc(k.k)}</td><td data-ham lang="tr">${P.acik||P.ara?esc(k.tr):`<button class="gor" data-is="gor" data-x="${esc(k.k)}" aria-label="${esc(k.k)}: ${DIL==='en'?'show the meaning':'anlamını göster'}">${DIL==='en'?'Show':'Göster'}</button>`}</td><td>${k.f}</td></tr>`).join('')}</tbody></table>${l.length>(P.kn||60)?'<button class="dg iki" data-is="dahak">Daha fazla göster</button>':l.length?'':'<p>Eşleşen kelime yok.</p>'}`;
+const kelListe=(l,sk)=>`<table${sk?' class="skt"':''}><thead><tr><th>Kelime</th><th>Anlamı</th>${sk?'<th>Şıkta</th><th>Cevap</th>':'<th>Geçiş</th>'}</tr></thead><tbody>${l.slice(0,P.kn||60).map(k=>`<tr><td class="en">${esc(k.k)}</td><td data-ham lang="tr">${P.acik||P.ara?esc(k.tr):`<button class="gor" data-is="gor" data-x="${esc(k.k)}" aria-label="${esc(k.k)}: ${DIL==='en'?'show the meaning':'anlamını göster'}">${DIL==='en'?'Show':'Göster'}</button>`}</td>${sk?`<td>${k.s[0]}</td><td>${k.s[1]||''}</td>`:`<td>${k.f}</td>`}</tr>`).join('')}</tbody></table>${l.length>(P.kn||60)?'<button class="dg iki" data-is="dahak">Daha fazla göster</button>':l.length?'':'<p>Eşleşen kelime yok.</p>'}`;
+// 1-6. soruların şıklarında çıkan kelimeler. s: [kaç soruda şıkta, kaç kez doğru cevap]
+const soruKel=()=>KEL.filter(k=>k.s).sort((a,b)=>b.s[0]-a.s[0]||b.s[1]-a.s[1]||b.f-a.f);
+function soruKelEkran(){
+ if(!yuklendi)return yok();
+ const L=soruKel(),l=P.skc?L.filter(k=>k.s[1]):L,g=L.filter(k=>V.kelime[k.k]).length,bk=L.filter(k=>V.kelime[k.k]?.[1]<=bugun()).length,yn=Math.min(10,L.length-g);
+ return `<div class="ust"><a class="duz" href="#kelime">Kelime</a><h1>Kelime sorusu kelimeleri</h1></div><p>12 sınavda 1-6. soruların şıklarında çıkan bütün kelimeler. Çok azı tekrar ediyor, bu yüzden ezberlemek yerine tanıyacak kadar öğren.</p>
+ <section class="sira1"><p class="kac">${L.length} kelimeden ${g} tanesini gördün</p><h2>${bk?`${bk} tekrar${yn?` ve ${yn} yeni kelime`:''}`:yn?`${yn} yeni kelime`:'Bugünlük bu liste bitti'}</h2><div class="sira">${bk||yn?'<button class="dg kalem" data-is="skart">Bu listeden çalış</button>':'<a class="dg kalem" href="#kelime">Kelime bölümüne dön</a>'}</div></section>
+ <div class="baslik2"><h2>Liste</h2><button class="dg iki" data-is="gizle" aria-pressed="${!P.acik}">${P.acik?'Anlamları gizle':'Anlamları göster'}</button></div><p>Şıkta: kaç soruda seçenek oldu. Cevap: kaç kez doğru cevaptı.</p>
+ <div class="secici iki2"><button data-is="sksec" data-x="" aria-pressed="${!P.skc}">Hepsi</button><button data-is="sksec" data-x="1" aria-pressed="${!!P.skc}">Yalnız cevap olanlar</button></div><div id="kl">${kelListe(l,1)}</div>`;
+}
 const ARA_GUN=[1,1,3,7,14,30];
 // etkinlik türleri: tahmin (yeni kelime), esle, tr, ters, bosluk, dinle, yaz, cift
 const ETKIN=[['resim','Resimden bul','Resme bak, İngilizcesini seç'],['bosluk','Cümlede bul','Eksik kelimeyi cümleye yerleştir'],['ters','Tersinden','Türkçesini gör, İngilizcesini bul'],['esle','Eşleştir','Beş kelimeyi anlamıyla eşle'],['dinle','Dinle ve bul','Yalnız sesi duy, anlamını seç'],['yaz','Yaz','İngilizcesini aklından yaz'],['cift','Kelime çiftleri','Birlikte gezen kelimeler ve edatlar']];
@@ -331,13 +343,13 @@ const ortakAnlam=(a,b)=>{const x=anlamlar(b.tr);return anlamlar(a.tr).some(y=>x.
 const bosBirak=k=>{const v=k.o?vurgula(k.o,k.k):'';return v.includes('<b>')?v.replace(/<b>.*?<\/b>/,'<b>____</b>'):''};
 // bildikçe zorlaşır: tanıma, tersinden hatırlama, cümlede kullanma, duyma, yazma
 const kutuMod=(k,n)=>n<=1?'tr':n===2?'ters':n===3?(bosBirak(k)?'bosluk':'ters'):n===4?'dinle':bosBirak(k)?'bosluk':'ters';
-function kartBasla(n){
- const t=bugun(),r=karistir(kelBekleyen()).slice(0,80).map(k=>({k:k.k,m:kutuMod(k,V.kelime[k.k][0])})),y=KEL.filter(k=>!V.kelime[k.k]).slice(0,n<0?-n:Math.max(0,n-kelBugunYeni())||n);
+function kartBasla(n,L){
+ const t=bugun(),r=karistir(L?kelBekleyen().filter(k=>k.s):kelBekleyen()).slice(0,80).map(k=>({k:k.k,m:kutuMod(k,V.kelime[k.k][0])})),y=(L||KEL).filter(k=>!V.kelime[k.k]).slice(0,n<0?-n:Math.max(0,n-kelBugunYeni())||n);
  const q=[...r];
  // yeni kelime üç kez karşısına çıkar: tahmin, eşleştirme, hatırlama
  for(let i=0;i<y.length;i+=5){const g=y.slice(i,i+5);q.push(...g.map(k=>({k:k.k,m:'tahmin'})));if(g.length>2)q.push({m:'esle',ks:g.map(k=>k.k)});q.push(...karistir(g).map((k,j)=>({k:k.k,m:GOR.k[k.k]&&(j%2||!bosBirak(k))?'resim':bosBirak(k)?'bosluk':'ters',yeni:1})))}
  if(!q.length){bildir('Bugünlük tekrar kalmadı.');return}
- kartAc(q);
+ kartAc(q,L?{liste:1}:{});
 }
 function kartAc(q,ek={}){P.kart={q,i:0,ok:0,no:0,yan:[],...ek};kartHazir();git('kart');kartSes()}
 function etkinBasla(m){
@@ -389,7 +401,7 @@ function resimEkran(){
 const SORU_AD={resim:'Bu resim hangi kelime?',tahmin:'Yeni kelime. Sence ne demek?',tr:'Anlamı hangisi?',ters:'İngilizcesi hangisi?',bosluk:'Boşluğa hangisi gelir?',dinle:'Dinle, anlamını seç',yaz:'İngilizcesini yaz',cift:'Boşluğa hangisi gelir?'};
 function kartEkran(){
  const K=P.kart;if(!K||!yuklendi)return kelimeEkran();
- const x=K.q[K.i],son=K.serbest?`<a class="dg" href="#kelime">Kelime bölümüne dön</a><button class="dg iki" data-is="etkin" data-x="${K.serbest}">Bir tur daha</button>`:'<a class="dg" href="#bugun">Bugünün görevlerine dön</a><button class="dg iki" data-is="kart" data-n="-10">10 kelime daha</button>';
+ const x=K.q[K.i],son=K.serbest?`<a class="dg" href="#kelime">Kelime bölümüne dön</a><button class="dg iki" data-is="etkin" data-x="${K.serbest}">Bir tur daha</button>`:K.liste?'<a class="dg" href="#sorukelime">Listeye dön</a><button class="dg iki" data-is="skart">Listeden devam et</button>':'<a class="dg" href="#bugun">Bugünün görevlerine dön</a><button class="dg iki" data-is="kart" data-n="-10">10 kelime daha</button>';
  if(!x)return `<div class="ust"><h1>${K.ok+K.no?`${K.ok} doğru, ${K.no} yanlış`:K.serbest?'Tur bitti':'Kelimeler bitti'}</h1></div>${K.yan.length?`<p>Bunlar yarın yeniden gelecek. Anlamını söylemeyi dene, sonra bak:</p><table><tbody>${[...new Set(K.yan)].map(w=>`<tr><td class="en">${esc(w)}</td><td data-ham lang="tr"><button class="gor" data-is="gor" data-x="${esc(w)}">${DIL==='en'?'Show':'Göster'}</button></td></tr>`).join('')}</tbody></table>`:K.serbest?'':'<p>Bildiğin kelimeler giderek seyrekleşerek geri gelecek.</p>'}<div class="sira" style="margin-top:20px">${son}</div>`;
  const ust=ustBar('kartbit','Bitir',K.i,K.q.length),ileri='<button class="dg" data-is="kartileri">Sonraki</button>';
  if(x.m==='esle'){
@@ -601,6 +613,7 @@ const IS={
  plankaydet:b=>{degis('ayar',{plan:b.dataset.x});P.psec='';bildir('Planın kaydedildi. Hazır olduğun gün Bugün başla düğmesine bas.');git('bugun')},
  planbasla:b=>{const t=bugun(),[d,n]=bitenler();degis('ayar',{plan:b.dataset.x||V.ayar.plan,bas:t,ilk:V.ayar.ilk||t,bitenD:d,bitenN:n});P.psec='';planYenile();bildir('Takvim bugünden başladı.');git('bugun')},
  basvurdum:()=>{degis('ayar',{basvuru:1});ciz(false)},
+ tema:()=>{geceYap(!GECE);degis('ayar',{gece:GECE});ciz(false)},
  dil:()=>{const x=DIL==='en'?'tr':'en';degis('ayar',{dil:x});dilAc(x)},
  tik:b=>{const v=V.gun[b.dataset.t]?.[b.dataset.k];degis('gun',{[b.dataset.t]:{[b.dataset.k]:v?0:1}});ciz(false)},
  gorev:b=>{const {k,x,n,t}=b.dataset;P.gt=t;
@@ -617,12 +630,12 @@ const IS={
  konucoz:b=>{const k=b.dataset.x,g=Object.values(DAG).flatMap(x=>x[1]).find(x=>x[0]===k),l=karistir(konuId(k));cozBasla([...l.filter(i=>!V.cevap[i]),...l.filter(i=>V.cevap[i])].slice(0,20),g[1])},
  takbol:b=>{const h=$('#tk-'+b.dataset.x);h.scrollIntoView();h.focus({preventScroll:true})},
  taktikcoz:b=>{const t=TAK.find(t=>t.id===b.dataset.x);cozBasla(karistir(acikId(t)).slice(0,20),t.ad)},
- kart:b=>kartBasla(+b.dataset.n),kartsec:b=>{kartSec(+b.dataset.i);ciz(false)},kartileri:()=>{P.kart.i++;kartHazir();ciz(false);kartSes()},
+ kart:b=>kartBasla(+b.dataset.n),skart:()=>kartBasla(-10,soruKel()),sksec:b=>{P.skc=b.dataset.x;ciz(false)},kartsec:b=>{kartSec(+b.dataset.i);ciz(false)},kartileri:()=>{P.kart.i++;kartHazir();ciz(false);kartSes()},
  etkin:b=>etkinBasla(b.dataset.x),dahar:()=>{P.rn=(P.rn||48)+96;ciz(false)},kcevir:b=>{const k=kelBul(b.dataset.x),h=b.querySelector('b')||b,a=b.classList.toggle('acik');h.textContent=a?k.tr:k.k;h.lang=a?'tr':'en'},gizle:()=>{P.acik=!P.acik;ciz(false)},gor:b=>{const k=KEL.find(a=>a.k===b.dataset.x);b.replaceWith(k.tr)},
  dinleme:()=>{const x=P.kart.q[P.kart.i];x.m='tr';for(const y of P.kart.q)if(y.m==='dinle')y.m='tr';kartHazir();ciz(false)},
  eslesol:b=>esleSec('sol',b.dataset.x),eslesag:b=>esleSec('sag',b.dataset.x),
  notyaz:b=>tabaka('Kendi ipucun',`<div class="ipucu"><label for="notx">Bu kelime sana neyi hatırlatıyor? Komik ya da saçma olması daha iyi.</label><textarea class="ara" id="notx" rows="3" maxlength="200" data-ham>${esc(V.kelime[b.dataset.x]?.[4]||'')}</textarea><button class="dg" data-is="notkaydet" data-x="${esc(b.dataset.x)}">Kaydet</button></div>`),
- notkaydet:b=>{const w=b.dataset.x,e=V.kelime[w]||[0,ekle(bugun(),1),Date.now(),bugun()];degis('kelime',{[w]:[e[0],e[1],e[2],e[3],$('#notx').value.trim()]});tabakaKapat();ciz(false)},kartbit:()=>{P.kart=null;git('kelime')},
+ notkaydet:b=>{const w=b.dataset.x,e=V.kelime[w]||[0,ekle(bugun(),1),Date.now(),bugun()];degis('kelime',{[w]:[e[0],e[1],e[2],e[3],$('#notx').value.trim()]});tabakaKapat();ciz(false)},kartbit:()=>{const l=P.kart?.liste;P.kart=null;git(l?'sorukelime':'kelime')},
  ses:b=>seslendir(b.dataset.x),
  dahak:()=>{P.kn=(P.kn||60)+100;ciz(false)},
  sec:b=>{const h=b.dataset.h;if(location.hash==='#sinav'){const no=sinavSoru(V.deneme[P.sid].s)[P.si].no,o=V.deneme[P.sid].a?.[no];degis('deneme',{[P.sid]:{g:Math.round(P.gs||0),a:{[no]:o===h?'':h}}})}else if(location.hash==='#coz'){if(P.s.bitti)return;P.s.sec=h}else return;P.vur=h;ciz(false)},
@@ -680,7 +693,7 @@ document.addEventListener('keydown',e=>{if($('#tabaka').open||e.target.matches('
 addEventListener('hashchange',()=>ciz());
 addEventListener('scroll',()=>{const b=$('#soz');if(b.showPopover&&b.matches(':popover-open'))b.hidePopover()},{passive:true,capture:true});
 const canli=()=>['','#bugun','#durum','#deneme','#dersler','#plan','#planlar','#kelime'].includes(location.hash)&&document.activeElement?.id!=='ara';
-KAYIT.dinle(tur=>{if(tur==='durum'){document.querySelectorAll('.es').forEach(x=>x.textContent=esitYazi())}else{planYenile();if(V.ayar.dil&&V.ayar.dil!==DIL)dilAc(V.ayar.dil);else if(canli())ciz(false)}});
+KAYIT.dinle(tur=>{if(tur==='durum'){document.querySelectorAll('.es').forEach(x=>x.textContent=esitYazi())}else{planYenile();if(V.ayar.gece!=null&&V.ayar.gece!==GECE){geceYap(V.ayar.gece);if(canli())ciz(false)}if(V.ayar.dil&&V.ayar.dil!==DIL)dilAc(V.ayar.dil);else if(canli())ciz(false)}});
 const al=f=>VERI(f);
 ciz();
 KAYIT.bagla().catch(()=>{});
